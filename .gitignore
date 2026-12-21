@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.db
+*.sqlite*
+settings.json
+messenger.json
+contacts.csv
+talkgroups.csv
+.env

@@ -1,0 +1,25 @@
+[Unit]
+Description=TETRA PULSE Dashboard (independent Nexus-BS add-on)
+After=network-online.target nexus-bs-dashboard.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tetrapulseaddon
+Group=tetrapulseaddon
+WorkingDirectory=/opt/tetra-pulse-addon
+ExecStart=/usr/bin/python3 -u /opt/tetra-pulse-addon/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
